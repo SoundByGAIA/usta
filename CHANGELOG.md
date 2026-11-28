@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## Yayınlanmadı
+
+- Bitirme denetimi: kod bilmeyen kullanıcı "yoklama uygulaması yap" dediğinde model işi bir `.py` ya da `.js`
+  programına yazıp bırakırsa, aynı işi çift tıklayınca açılan tek bir `.html` sayfasına yazması hatırlatılır. Görevde
+  Python, komut satırı, sunucu gibi bir istek, dosya uzantısı ya da klasörde önceden kod varsa karışmaz. Gemini 2.5
+  Flash ile üç görevde ölçüldü: kuralsız 3 denemenin 3'ünde yalnız program dosyası kaldı, kuralla 6 denemenin 6'sı
+  sayfayla bitti.
+- Model dosya yazmadan "Hangisi sana uygun?", "Ne dersin?" diye seçenek sorup bırakırsa da yapım hatırlatması gelir.
+
 ## 0.9.2: yeni iş, Windows kurulum dosyası, ağdaki MCP sunucusu, Docker
 
 Varsayılan model davranışında değişenler: sistem talimatı (yanıt uzunluğu isteğe göre), kaynak izi kapısının yıkıcı

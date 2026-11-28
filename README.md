@@ -14,7 +14,7 @@ Türkiye'de yazıldı, Apache-2.0 lisanslı. İki tür kullanıcıyı düşünü
 Model sana kalmış: kendi bilgisayarındaki bir model (Ollama, llama.cpp) ya da bir internet servisi (DeepSeek,
 OpenRouter, OpenAI, Gemini, Claude). OpenAI-uyumlu her uç nokta çalışır.
 
-> Erken sürüm (0.8.x). Komutlar ve API değişebilir.
+> Erken sürüm (0.9.x). Komutlar ve API değişebilir.
 
 ## Kurulum
 

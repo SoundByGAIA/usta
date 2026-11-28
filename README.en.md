@@ -14,7 +14,7 @@ It is written in Türkiye and licensed under Apache-2.0. We build it for two kin
 You pick the model. It can run on your own machine (Ollama, llama.cpp) or come from an online service (DeepSeek,
 OpenRouter, OpenAI, Gemini, Claude). Any OpenAI-compatible endpoint works. The interface is in Turkish.
 
-> Early release (0.8.x). Commands and APIs may change.
+> Early release (0.9.x). Commands and APIs may change.
 
 ## Install
 

@@ -98,7 +98,7 @@ _WANTS_PROGRAM = re.compile(
 # yapmak için izin sormak ("oluşturayım mı?", "shall I") ya da seçenek sunmak ("kodlayabilirim ... hangisi?")
 _ASK_TO_BUILD = re.compile(
     r"(?:yap|oluştur|hazırla|başla|yaz)\w*\s+m[ıiuü]\w*\s*\?|ister\s+misiniz|ister\s+misin|shall\s+i|should\s+i|want\s+me\s+to"
-    r"|\w+[ae]bilirim\b[^?]{0,200}\?",
+    r"|\w+[ae]bilir(?:im|iz)\b[^?]{0,200}\?|\bhangisi\w*\b[^?]{0,80}\?|ne\s+dersin\w*\s*\?",
     re.IGNORECASE,
 )
 

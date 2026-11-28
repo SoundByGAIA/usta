@@ -106,6 +106,13 @@ def test_site_request_without_a_file_name_answered_with_code_gets_a_reminder():
         "Sizin için şu tasarımı oluşturuyorum: pastel tonlar.\n\nWeb sitesini oluşturabiliyorum mu?"
     )
     assert FinishCheck(PASTANE).on_finish("Sayfayı hazırlamamı ister misiniz?")
+    # seçenekleri sıralayıp seçtirmek de yapmamaktır
+    for answer in (
+        "Web uygulaması ya da masaüstü uygulaması olabilir. Hangisi sana daha uygun olur?",
+        "Komut satırıyla başlayıp sonra geliştirebiliriz. Ne dersin?",
+    ):
+        assert FinishCheck("Sınıfım için öğrenci yoklama uygulaması yap.").on_finish(answer), answer
+    assert FinishCheck("JSON nedir?").on_finish("İki tür var. Hangisini soruyorsun?") is None
 
 
 def test_site_request_is_satisfied_by_any_written_file():

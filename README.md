@@ -117,6 +117,19 @@ Kutu testleri için Docker ve `python:3.12-slim` imajı gerekir. Yoksa o testler
 [CONTRIBUTING.md](CONTRIBUTING.md). Mimari ve tehdit modeli: [docs/design.md](docs/design.md). Bütün ayarlar ve
 deneysel seçenekler: [docs/ayarlar.md](docs/ayarlar.md).
 
+## Kod imzalama politikası
+
+Windows kurulum dosyası için ücretsiz kod imzalama SignPath.io'dan, sertifika SignPath Foundation'dan
+(Free code signing provided by [SignPath.io](https://signpath.io), certificate by
+[SignPath Foundation](https://signpath.org)).
+
+İmzalanan dosya yalnız bu depodaki kaynaktan, GitHub Actions üzerinde derlenir. Her sürümün imzası elle onaylanır.
+
+- Kod yazan ve inceleyenler: Uğur Can Leba, Berke Dündar
+- İmzayı onaylayanlar: Uğur Can Leba, Berke Dündar
+
+Gizlilik: Usta, kullanan ya da kuran kişi açıkça istemedikçe hiçbir bilgiyi başka bir ağ sistemine göndermez.
+
 ## Lisans ve emek verenler
 
 Apache-2.0, bkz. [LICENSE](LICENSE).

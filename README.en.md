@@ -116,6 +116,20 @@ Sandbox tests need Docker and the `python:3.12-slim` image; without them those t
 [CONTRIBUTING.md](CONTRIBUTING.md). Architecture and threat model (Turkish): [docs/design.md](docs/design.md). All settings and experimental
 options (Turkish): [docs/ayarlar.md](docs/ayarlar.md).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+The signed Windows installer is built only from the source in this repository, on GitHub Actions. Every release is
+approved by hand before it is signed.
+
+- Committers and reviewers: Uğur Can Leba, Berke Dündar
+- Approvers: Uğur Can Leba, Berke Dündar
+
+Privacy: this program will not transfer any information to other networked systems unless specifically requested by the
+user or the person installing or operating it.
+
 ## License and credits
 
 Apache-2.0, see [LICENSE](LICENSE).

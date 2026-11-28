@@ -87,6 +87,14 @@ _CSV_HOW = (
     "type 'text/csv;charset=utf-8', dosya adı .csv. Önce read_file ile sayfayı oku."
 )
 _PAGE_CODE = re.compile(r"<script|<!doctype\s+html|<html", re.IGNORECASE)
+# kodsuz kullanıcı .py ya da .js programını çalıştıramaz; çift tıklayınca açılan sayfa ister
+_PROGRAM = re.compile(r"\.(?:py|js|mjs|ts|java|cs|go|rb|php|sh|bat|ps1)$", re.IGNORECASE)
+_WANTS_PROGRAM = re.compile(
+    r"python|\bnode|javascript|typescript|\bjava\b|\bc#|\bgo\b|php|ruby|\bscript|betik|komut\s*satır|terminal"
+    r"|konsol|console|\bcli\b|\bapi\b|sunucu|server|backend|\bbot\b|flask|django|fastapi|express"
+    r"|\.(?:py|js|mjs|ts|java|cs|go|rb|php|sh|bat|ps1)\b",
+    re.IGNORECASE,
+)
 # yapmak için izin sormak ("oluşturayım mı?", "shall I") ya da seçenek sunmak ("kodlayabilirim ... hangisi?")
 _ASK_TO_BUILD = re.compile(
     r"(?:yap|oluştur|hazırla|başla|yaz)\w*\s+m[ıiuü]\w*\s*\?|ister\s+misiniz|ister\s+misin|shall\s+i|should\s+i|want\s+me\s+to"
@@ -206,6 +214,22 @@ class FinishCheck:
                 return "bom"
         return None
 
+    def _code_project(self) -> bool:
+        """Klasörde bu görevden önce de program dosyası var mı (geliştiricinin projesi)."""
+        if self.root is None:
+            return False
+        root = Path(self.root)
+        try:
+            for i, f in enumerate(root.rglob("*")):
+                if i > 2000:  # bu kadar dosyalı klasör kodsuz kullanıcının yeni işi değildir
+                    return True
+                rel = self._norm(f.relative_to(root).as_posix())
+                if _PROGRAM.search(rel) and rel not in self.written and ".usta" not in rel:
+                    return True
+        except OSError:
+            return True
+        return False
+
     def _claimed_missing(self, text: str) -> str | None:
         # sayfa isteğinde hiç dosya yazılmadıysa "index.html'i aç" demek de yazdım demektir
         asked = (self.artifact or self.make) and not self.wrote_any
@@ -227,6 +251,21 @@ class FinishCheck:
                 "target",
                 f"Görev `{missing[0]}` dosyasına yazmanı istiyor; {said}bu görevde o dosyaya henüz yazmadın. "
                 "İzin sormana gerek yok: istenen sonucu şimdi write_file ile yaz. Yazamıyorsan nedenini kısaca söyle.",
+            )
+        program = next((p for p in sorted(self.written) if _PROGRAM.search(p)), None)
+        if (
+            (self.artifact or self.make)
+            and program
+            and not self.pages
+            and not _WANTS_PROGRAM.search(self.task)
+            and not self._code_project()
+        ):
+            return self._nudge(
+                "program",
+                f"`{program}` bir program dosyası; kullanıcı kod bilmiyor, onu çalıştıramaz. Aynı işi tarayıcıda "
+                "çift tıklayınca açılan tek bir .html dosyasına (ör. index.html) write_file ile yaz; HTML, CSS ve "
+                "JavaScript aynı dosyada olsun, kayıtlar localStorage'da kalsın. Sonra kullanıcıya hangi dosyayı "
+                "açacağını kısaca söyle.",
             )
         ghost = self._claimed_missing(text)
         if ghost:

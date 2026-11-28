@@ -445,3 +445,54 @@ def test_off_topic_refusal_for_new_work_gets_a_go_ahead():
     fc = FinishCheck("Yılan oyunu yap.")
     fc.observe("write_file", {"path": "yilan.html"}, executed=True)
     assert fc.on_finish("Yeni bir dosya gerekti, yilan.html yazdım.") is None
+
+
+def test_program_file_for_a_non_coder_gets_a_page_reminder():
+    fc = FinishCheck("Sınıfım için öğrenci yoklama uygulaması yap.")
+    fc.observe("write_file", {"path": "attendance_app.py"}, executed=True)
+    fc.observe("write_file", {"path": "students.txt"}, executed=True)
+    msg = fc.on_finish("attendance_app.py dosyasını python ile çalıştırabilirsin.")
+    assert msg and "attendance_app.py" in msg and ".html" in msg and "write_file" in msg
+    assert fc.on_finish("Tamam.") is None
+
+
+def test_program_file_is_left_alone_when_asked():
+    for task in (
+        "Python ile yoklama programı yap.",
+        "Komut satırında çalışan bir hesap makinesi yap.",
+    ):
+        fc = FinishCheck(task)
+        fc.observe("write_file", {"path": "app.py"}, executed=True)
+        assert fc.on_finish("Hazır.") is None, task
+    fc = FinishCheck("Yoklama için queue.py dosyası oluştur.")
+    fc.observe("write_file", {"path": "queue.py"}, executed=True)
+    assert fc.on_finish("Hazır.") is None
+
+
+def test_program_file_in_a_code_project_is_left_alone(tmp_path):
+    (tmp_path / "main.py").write_text("print(1)\n", encoding="utf-8")
+    fc = FinishCheck("Bir kuyruk sınıfı oluştur.", root=tmp_path)
+    fc.observe("write_file", {"path": "kuyruk.py"}, executed=True)
+    (tmp_path / "kuyruk.py").write_text("class K: ...\n", encoding="utf-8")
+    assert fc.on_finish("Hazır.") is None
+    fresh = tmp_path / "bos"
+    fresh.mkdir()
+    (fresh / "app.py").write_text("print(1)\n", encoding="utf-8")
+    fc = FinishCheck("Bir yoklama uygulaması yap.", root=fresh)
+    fc.observe("write_file", {"path": "app.py"}, executed=True)
+    assert fc.on_finish("Hazır.")
+
+
+def test_page_with_script_file_is_left_alone():
+    fc = FinishCheck("Basit bir hesap makinesi uygulaması yap.")
+    fc.observe("write_file", {"path": "index.html"}, executed=True)
+    fc.observe("write_file", {"path": "script.js"}, executed=True)
+    assert fc.on_finish("Hazır.") is None
+
+
+def test_program_reminder_comes_before_a_missing_data_file(tmp_path):
+    (tmp_path / "index.py").write_text("print(1)\n", encoding="utf-8")
+    fc = FinishCheck("Pastanem için sipariş takip aracı hazırla.", root=tmp_path)
+    fc.observe("write_file", {"path": "index.py"}, executed=True)
+    msg = fc.on_finish("index.py hazır, siparişler orders.txt dosyasına kaydedilir.")
+    assert msg and "index.py" in msg and ".html" in msg

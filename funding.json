@@ -1,0 +1,74 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Uğur Can Leba",
+    "email": "Can@soundbygaia.com",
+    "description": "Independent developer in İzmir, Türkiye. I build Usta, an Apache-2.0 AI agent that does real work on a user's computer with small local models, for people who have never written code. I work with a small group of contributors and publish every measurement behind a claim.",
+    "webpageUrl": {
+      "url": "https://github.com/soundbygaia"
+    }
+  },
+  "projects": [
+    {
+      "guid": "usta",
+      "name": "Usta",
+      "description": "Usta is an open-source AI helper that reads and writes files and runs commands in one working folder, with a browser panel that shows each step and undoes any task in two clicks. It runs with local models (Ollama, llama.cpp) or any OpenAI-compatible endpoint and is built so small models that fit a 4 GB GPU finish real tasks. Safety does not depend on the model: commands run in a network-off Docker box, writes stay in the workspace, and a taint gate asks the user before content read from a page or file can redirect a write. A built-in reliability lab (32 paired clean/attack scenarios) and benchmark harness let anyone re-run our measurements. Measured so far: a say-do check raised a 9B local model's task success from 13/25 to 19/25 with no change in attack success; for non-coders asking for a website, three small models went from 10/45 to 45/45 correct. The interface is Turkish-first.",
+      "webpageUrl": {
+        "url": "https://github.com/soundbygaia/usta"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/soundbygaia/usta"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "ai-agent",
+        "local-llm",
+        "small-models",
+        "sandbox",
+        "ai-safety",
+        "developer-tools",
+        "no-code",
+        "turkish",
+        "python"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "International bank transfer. Details on request by e-mail."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "one-year-dev",
+        "status": "active",
+        "name": "One year of development",
+        "description": "12 months of work: extend small-model reliability methods to more task types and open models with a public results table each release; harden the sandbox on Windows and sign the installer; open the interface to other languages starting with English; more test sessions with real non-coders.",
+        "amount": 40000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "bank"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "year": 2026,
+        "income": 0,
+        "expenses": 0,
+        "taxes": 0,
+        "currency": "USD",
+        "description": "No grants or donations received so far."
+      }
+    ]
+  }
+}

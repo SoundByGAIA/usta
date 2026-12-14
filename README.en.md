@@ -118,6 +118,10 @@ options (Turkish): [docs/ayarlar.md](docs/ayarlar.md).
 
 ## Code signing policy
 
+Status: an application for free code signing has been sent to SignPath Foundation and is awaiting an answer. Current
+releases are not signed yet; Windows may show a warning during installation, and on machines with Smart App Control on,
+unsigned parts may be blocked. The policy below describes how signing will work once it is approved.
+
 Free code signing provided by [SignPath.io](https://signpath.io), certificate by
 [SignPath Foundation](https://signpath.org).
 

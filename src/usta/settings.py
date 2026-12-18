@@ -40,6 +40,7 @@ class Settings:
         False  # koruma: doğrulama kapısı + devre kesici (varsayılan kapalı, ölçüm sonrası açılır)
     )
     enter_send: bool = False  # portal: Enter gönderir, Shift+Enter alt satır
+    ses_girisi: bool = False  # portal: tarayıcı konuşma tanıması
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "theme", theme.resolve(self.theme))
@@ -80,7 +81,7 @@ class Settings:
             or self.context_window < 256
         ):
             raise ValueError("context_window >= 256 olmalı")
-        for name in ("portal", "guard", "enter_send"):
+        for name in ("portal", "guard", "enter_send", "ses_girisi"):
             if not isinstance(getattr(self, name), bool):
                 raise TypeError(f"{name} true/false olmalı")
 

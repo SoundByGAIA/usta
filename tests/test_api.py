@@ -381,6 +381,7 @@ def test_settings_requires_auth_and_has_defaults(tmp_path):
         "mode": "manual",
         "guard": False,
         "enter_send": False,
+        "ses_girisi": False,
         "zoom": "auto",
         "accent": "cini",
         "think": "auto",
@@ -401,6 +402,7 @@ def test_settings_put_validates_persists_and_shares_with_terminal(tmp_path):
         "mode": "plan",
         "guard": False,
         "enter_send": False,
+        "ses_girisi": False,
         "zoom": "auto",
         "accent": "cini",
         "think": "auto",
@@ -535,3 +537,10 @@ def test_accent_color_is_a_validated_setting(tmp_path):
         c.put("/settings", json={"accent": "red;}body{display:none"}, headers=AUTH).status_code
         == 422
     )
+
+
+def test_settings_ses_girisi_roundtrip(tmp_path):
+    c, _ = make_client(tmp_path, Scripted())
+    assert c.put("/settings", json={"ses_girisi": True}, headers=AUTH).json()["ses_girisi"] is True
+    assert c.get("/settings", headers=AUTH).json()["ses_girisi"] is True
+    assert c.put("/settings", json={"ses_girisi": "evet"}, headers=AUTH).status_code == 422

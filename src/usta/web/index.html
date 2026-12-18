@@ -599,8 +599,12 @@
           <label class="guard" title="Açıkken Enter gönderir, Shift+Enter alt satıra geçer">
             <input id="enter-send" type="checkbox"> Enter ile gönder
           </label>
+          <label class="guard" title="Mikrofon düğmesi gösterir. Ses tarayıcının konuşma tanıma servisine gider (Chrome: Google, Edge: Microsoft), Usta'ya gitmez.">
+            <input id="ses-girisi" type="checkbox"> Sesli giriş
+          </label>
           <input id="file-input" type="file" multiple hidden accept=".md,.markdown,.txt,.json,.yaml,.yml,.toml,.csv,.log,.py,.js,.ts,.tsx,.jsx,.html,.css,.sh,.sql,.go,.rs,.java,.c,.h,.cpp,.rb,.php,.ini,.cfg,.xml,text/*">
           <button id="attach" type="button" title="Metin/Markdown dosyası ekle (en çok 5 dosya, dosya başına 100 KB). Dosyaya sürükleyip bırakabilirsin." disabled>Dosya ekle</button>
+          <button id="mic" type="button" hidden title="Konuşarak yaz (tekrar bas: durdur)">Konuş</button>
           <button id="send" type="submit" disabled>Gönder</button>
           <button id="stop" type="button" hidden>Durdur</button>
         </div>
@@ -625,6 +629,7 @@
   <script src="/stream.js"></script>
   <script src="/apis.js"></script>
   <script src="/glosstip.js"></script>
+  <script src="/voice.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

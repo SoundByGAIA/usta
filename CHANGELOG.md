@@ -2,6 +2,9 @@
 
 ## Yayınlanmadı
 
+- Sesli giriş: ayarlardaki "Sesli giriş" açılınca yazı kutusunun yanında "Konuş" düğmesi çıkar; tarayıcının kendi konuşma
+  tanıması (Chrome, Edge) Türkçe dinler ve metni kutuya ekler, kendiliğinden göndermez. Varsayılan kapalı; açarken ses
+  tarayıcı üreticisinin servisine gideceği söylenir. Mikrofon yalnız `localhost` ya da https üzerinden çalışır.
 - Usta ders planı, form, rapor gibi belgeleri `.docx` (Word) ya da `.pdf` olarak yazabiliyor; kullanıcı dosyayı açıp
   yazdırabilir. `write_file` bu uzantıları gerçek belgeye çevirir, ek kurulum gerekmez. Kullanıcı Word/PDF isteyip model
   düz metinle bitirirse bitirme denetimi hatırlatır.

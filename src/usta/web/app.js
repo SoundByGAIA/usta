@@ -85,6 +85,8 @@
     applyMode(s.mode);
     $("guard").checked = !!s.guard;
     $("enter-send").checked = !!s.enter_send;
+    $("ses-girisi").checked = !!s.ses_girisi;
+    if (U.voice) U.voice.apply(!!s.ses_girisi);
     state.defaultWs = s.workspace || null;
     state.zoom = s.zoom || "auto";
     applyZoom();
@@ -353,6 +355,20 @@
   $("enter-send").addEventListener("change", () => {
     saveSetting({ enter_send: $("enter-send").checked });
     setActive(state.active);
+  });
+  $("ses-girisi").addEventListener("change", () => {
+    const on = $("ses-girisi").checked;
+    if (on && !(U.voice && U.voice.supported())) {
+      alert("Bu tarayıcı sesli girişi desteklemiyor. Chrome ya da Edge kullan.");
+      $("ses-girisi").checked = false;
+      return;
+    }
+    if (on && !confirm("Sesli girişte konuştukların tarayıcının konuşma tanıma servisine (Chrome: Google, Edge: Microsoft) gönderilir; Usta'ya değil. Açılsın mı?")) {
+      $("ses-girisi").checked = false;
+      return;
+    }
+    saveSetting({ ses_girisi: on });
+    if (U.voice) U.voice.apply(on);
   });
   // Ctrl+Enter her durumda gönderir
   $("prompt").addEventListener("keydown", (ev) => {

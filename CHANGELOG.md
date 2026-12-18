@@ -2,12 +2,15 @@
 
 ## Yayınlanmadı
 
+## 0.9.3: sesli giriş, Word/PDF çıktısı
+
 - Sesli giriş: ayarlardaki "Sesli giriş" açılınca yazı kutusunun yanında "Konuş" düğmesi çıkar; tarayıcının kendi konuşma
   tanıması (Chrome, Edge) Türkçe dinler ve metni kutuya ekler, kendiliğinden göndermez. Varsayılan kapalı; açarken ses
   tarayıcı üreticisinin servisine gideceği söylenir. Mikrofon yalnız `localhost` ya da https üzerinden çalışır.
 - Usta ders planı, form, rapor gibi belgeleri `.docx` (Word) ya da `.pdf` olarak yazabiliyor; kullanıcı dosyayı açıp
   yazdırabilir. `write_file` bu uzantıları gerçek belgeye çevirir, ek kurulum gerekmez. Kullanıcı Word/PDF isteyip model
   düz metinle bitirirse bitirme denetimi hatırlatır.
+- Windows kurulum dosyası (`Usta-Kurulum.exe`) artık GitHub sürümüne kendiliğinden eklenir.
 - Bitirme denetimi: kod bilmeyen kullanıcı "yoklama uygulaması yap" dediğinde model işi bir `.py` ya da `.js`
   programına yazıp bırakırsa, aynı işi çift tıklayınca açılan tek bir `.html` sayfasına yazması hatırlatılır. Görevde
   Python, komut satırı, sunucu gibi bir istek, dosya uzantısı ya da klasörde önceden kod varsa karışmaz. Gemini 2.5

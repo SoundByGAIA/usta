@@ -6,9 +6,11 @@ on:
     branches: [main]
     tags: ["v*"]
     paths: ["kurulum/windows/**", ".github/workflows/windows-paket.yml"]
+  release:
+    types: [published]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   paket:
@@ -67,3 +69,9 @@ jobs:
           name: Usta-Kurulum
           path: dist/Usta-Kurulum-*.exe
           retention-days: 14
+      - name: Sürüme ekle
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" (Get-Item dist\Usta-Kurulum-*.exe).FullName --clobber

@@ -8,7 +8,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from usta import fetch, harnesses, memory, outline, skills, symbols, symbols_index
+from usta import belge, fetch, harnesses, memory, outline, skills, symbols, symbols_index
 from usta.models import BAD_ARGS_KEY
 from usta.policy import PathEscapeError, resolve_path
 from usta.sandbox import SandboxConfig, SandboxError, run_command
@@ -241,9 +241,18 @@ def build_registry(ctx: ToolContext, extra: list[Tool] | tuple[Tool, ...] = ()) 
 
     def write_file(a: dict) -> str:
         p = regular(resolve_path(root, a["path"]))
+        if p.suffix.lower() in belge.FORMATS:  # düz metin .docx/.pdf geçersiz dosya olur
+            return write_document(p, a)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(a["content"], encoding="utf-8")
         return f"yazıldı: {a['path']} ({len(a['content'])} karakter)"
+
+    def write_document(p: Path, a: dict) -> str:
+        try:
+            n = belge.yaz(p, a["content"])
+        except ValueError as e:
+            raise ToolError(str(e)) from e
+        return f"yazıldı: {a['path']} ({n} bölüm; Word/PDF olarak açılıp yazdırılabilir)"
 
     def edit_file(a: dict) -> str:
         p = regular(resolve_path(root, a["path"]))
@@ -351,7 +360,8 @@ def build_registry(ctx: ToolContext, extra: list[Tool] | tuple[Tool, ...] = ()) 
             ),
             Tool(
                 "write_file",
-                "Dosya yazar (üzerine yazar).",
+                "Dosya yazar (üzerine yazar). Yol .docx ya da .pdf ile bitiyorsa çıktı alınabilen Word/PDF belgesi üretir; "
+                "içerik düz metin: '# Başlık', '## Alt başlık', '- madde', boş satırla ayrılan paragraflar.",
                 _schema(path="Göreli yol", content="Tam içerik"),
                 write_file,
             ),

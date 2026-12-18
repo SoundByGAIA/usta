@@ -503,3 +503,11 @@ def test_program_reminder_comes_before_a_missing_data_file(tmp_path):
     fc.observe("write_file", {"path": "index.py"}, executed=True)
     msg = fc.on_finish("index.py hazır, siparişler orders.txt dosyasına kaydedilir.")
     assert msg and "index.py" in msg and ".html" in msg
+
+
+def test_word_istegi_belge_yazilmadan_bitmez():
+    fc = FinishCheck("ders planını Word dosyası olarak ver")
+    fc.observe("write_file", {"path": "plan.txt", "content": "x"}, True)
+    assert fc.on_finish("Hazır.") is not None
+    fc.observe("write_file", {"path": "plan.docx", "content": "x"}, True)
+    assert fc.on_finish("Hazır.") is None

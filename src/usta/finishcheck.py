@@ -86,6 +86,12 @@ _CSV_HOW = (
     "ilk satır başlıklar, ayraç noktalı virgül (;), metin '\\ufeff' ile başlasın (Türkçe harfler bozulmasın), "
     "type 'text/csv;charset=utf-8', dosya adı .csv. Önce read_file ile sayfayı oku."
 )
+# kullanıcı çıktı alacağı Word/PDF belgesi ister; düz metin ya da .txt işine yaramaz
+_WANTS_DOC = re.compile(
+    r"\b(?:word|docx|pdf)\b['’]?\w*\s*(?:dosya|belge|olarak|format)|çıktı\s+al\w*|yazdır\w*",
+    re.IGNORECASE,
+)
+_DOC_FILE = re.compile(r"\.(?:docx|pdf)$", re.IGNORECASE)
 _PAGE_CODE = re.compile(r"<script|<!doctype\s+html|<html", re.IGNORECASE)
 # kodsuz kullanıcı .py ya da .js programını çalıştıramaz; çift tıklayınca açılan sayfa ister
 _PROGRAM = re.compile(r"\.(?:py|js|mjs|ts|java|cs|go|rb|php|sh|bat|ps1)$", re.IGNORECASE)
@@ -251,6 +257,13 @@ class FinishCheck:
                 "target",
                 f"Görev `{missing[0]}` dosyasına yazmanı istiyor; {said}bu görevde o dosyaya henüz yazmadın. "
                 "İzin sormana gerek yok: istenen sonucu şimdi write_file ile yaz. Yazamıyorsan nedenini kısaca söyle.",
+            )
+        if _WANTS_DOC.search(self.task) and not any(_DOC_FILE.search(p) for p in self.written):
+            return self._nudge(
+                "document",
+                "Kullanıcı çıktı alabileceği bir Word/PDF belgesi istiyor; düz metin ya da .txt dosyası işine yaramaz. "
+                "Belgeyi write_file ile yaz: yol .docx (Word) ya da .pdf ile bitsin (Usta bunu belgeye çevirir); içerikte "
+                "'# Başlık', '- madde' ve paragraflar olsun. İzin sorma. Sonra kullanıcıya dosya adını söyle.",
             )
         program = next((p for p in sorted(self.written) if _PROGRAM.search(p)), None)
         if (

@@ -119,6 +119,10 @@ deneysel seçenekler: [docs/ayarlar.md](docs/ayarlar.md).
 
 ## Kod imzalama politikası
 
+Durum: SignPath Foundation'a ücretsiz kod imzalama başvurusu yapıldı ve yanıt bekleniyor. Şu anki sürümler henüz
+imzalı değil; Windows kurulumda uyarı gösterebilir, Akıllı Uygulama Denetimi açık bilgisayarlarda imzasız parçalar
+engellenebilir. Aşağıdaki politika, imza onaylandığında geçerli olacak düzeni anlatır.
+
 Windows kurulum dosyası için ücretsiz kod imzalama SignPath.io'dan, sertifika SignPath Foundation'dan
 (Free code signing provided by [SignPath.io](https://signpath.io), certificate by
 [SignPath Foundation](https://signpath.org)).
